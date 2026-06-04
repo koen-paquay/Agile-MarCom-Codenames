@@ -1,0 +1,6 @@
+{
+  "name": "Agile Codenames: Zorg & Comms",
+  "description": "Een Codenames-stijl spel voor zorgmarketing- en communicatieteams, met agile thema's en AI-gegenereerde woordenschat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

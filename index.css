@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap');
+
+:root {
+  /* ── Brand kleuren ── */
+  --af-red:          #FF0000;
+  --af-orange:       #FF5500;
+  --af-gradient:     linear-gradient(135deg, #FF0000 0%, #FF5500 50%, #FF8C00 100%);
+  --af-gradient-h:   linear-gradient(90deg,  #FF0000 0%, #FF8C00 100%);
+
+  /* ── Achtergronden ── */
+  --bg:              #FFFFFF;
+  --bg-card:         #F5F5F5;
+  --bg-card-hover:   #EBEBEB;
+
+  /* ── Randen ── */
+  --border:          #DEDEDE;
+  --border-bright:   #CCCCCC;
+
+  /* ── Tekst ── */
+  --text:            #111111;
+  --text-muted:      #666666;
+  --text-dim:        #AAAAAA;
+
+  /* ── Status ── */
+  --green:           #22C55E;
+  --green-dim:       #16A34A;
+  --yellow:          #EAB308;
+  --orange-warn:     #F97316;
+  --red-burn:        #EF4444;
+  --red-burn-dim:    #B91C1C;
+  --blue:            #3B82F6;
+
+  /* ── Layout ── */
+  --radius:          8px;
+  --radius-lg:       14px;
+  --gap:             16px;
+  --trans:           0.18s ease;
+
+  /* ── Fonts ── */
+  --font-heading:    'Barlow Condensed', sans-serif;
+  --font-body:       'Barlow', sans-serif;
+}
+
+body {
+  font-family: var(--font-body), 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+button {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Custom Cards and Classes from BRAND.md ── */
+.gradient-text {
+  background: var(--af-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.20em;
+  color: var(--af-orange);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 80, 0, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Card flip animation */
+.card-flip {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-flip.is-revealed {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 2px;
+}
